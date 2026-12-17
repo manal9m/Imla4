@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الظاهرة الإملائية للصف الرابع الابتدائي | الابتدائية الثامنة عشرة</title>
+    <meta name="description" content="منصة تفاعلية لدروس الظاهرة الإملائية (همزتا القطع والوصل، الهمزة المتطرفة، التاء المربوطة والمفتوحة، الألف المحذوفة وسط الكلمة) - الصف الرابع الابتدائي • الابتدائية الثامنة عشرة">
+    <meta property="og:title" content="الظاهرة الإملائية للصف الرابع الابتدائي | الابتدائية الثامنة عشرة">
+    <meta property="og:description" content="منصة تفاعلية لدروس الظاهرة الإملائية لمقرر لغتي - الصف الرابع الابتدائي • الابتدائية الثامنة عشرة">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f3ff 0%, #f0f9ff 50%, #fdf2f8 100%);
+            overflow-x: hidden;
+        }
+        .card-bounce {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-3px);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.94); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- حاوية الرسائل التنبيهية -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-extrabold"></div>
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-purple-100 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600 via-indigo-600 to-sky-600 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-lg text-slate-900 leading-tight">الظَّاهِرَةُ الْإِمْلَائِيَّةُ لِلصَّفِّ الرَّابِعِ الِابْتِدَائِيِّ</h1>
+                    <p class="text-[11px] text-purple-700 font-extrabold">الصف الرابع الابتدائي • الابتدائية الثامنة عشرة • مقرر لغتي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fas fa-star text-amber-500 text-sm"></i>
+                    <span id="points-badge" class="font-black text-xs sm:text-sm text-amber-800">0 نقطة</span>
+                </div>
+                <button onclick="openShareModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>إنجازي للمعلمة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app-main" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+        <!-- يتم حقن الشاشات هنا -->
+    </main>
+
+    <!-- نافذة إرسال شهادة الإنجاز للمعلمة -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-black text-base text-slate-900"><i class="fas fa-trophy text-amber-500 ml-1"></i> شهادة إنجاز: الصف الرابع الابتدائي</h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <div>
+                <label class="block text-xs font-extrabold text-slate-600 mb-1">اكتبي اسمكِ الثلاثي يا مبدعة:</label>
+                <input type="text" id="student-name" placeholder="مثال: ريم خالد الحربي" class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-purple-600 outline-none text-sm font-bold">
+            </div>
+            <div id="share-summary" class="bg-purple-50/70 p-4 rounded-2xl border border-purple-100 text-xs space-y-1.5 font-bold text-slate-700"></div>
+            <button onclick="sendWhatsAppReport()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>إرسال الإنجاز للمعلمة عبر الواتساب</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // قاعدة بيانات دروس الظاهرة الإملائية للصف الرابع الابتدائي
+        // ==========================================
+        const LESSONS_DATA = [
+            {
+                id: "g4-hamza-qat-wasl",
+                badge: "الدرس الأول • ص ٥٠ - ٥٣",
+                title: "هَمْزَتَا الْقَطْعِ وَالْوَصْلِ",
+                icon: "🅰️",
+                color: "from-indigo-500 to-blue-600",
+                lightBg: "bg-indigo-50 border-indigo-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• همزة الوصل (ا): تُنطق في أول الكلام ولا تُنطق عند وصلها بما قبلها، وتُرسم ألفاً بلا همزة (مثال: انْطَلَقَ، اكْتَشَفَ).\n• همزة القطع (أَ، أُ، إِ): تُنطق في أول الكلام وفي وسطه، وتُرسم بالهمزة فوق الألف أو تحتها (مثال: أَحْسَنَ، أُخْتٌ، إِنْسَانٌ).\n• 💡 للاختبار: أدخل حرف (و) قبل الكلمة وانطقها: إذا ظهرت الهمزة فهي (قطع)، وإذا اختفت فهي (وصل)!",
+                questions: [
+                    {
+                        prompt: "نَوْعُ الْهَمْزَةِ فِي كَلِمَةِ (انْطَلَقَ) بَعْدَ وَضْعِ الْوَاوِ (وَانْطَلَقَ):",
+                        options: ["هَمْزَةُ وَصْلٍ (ا)", "هَمْزَةُ قَطْعٍ (أ)", "هَمْزَةٌ مُتَطَرِّفَةٌ", "تَاءٌ مَرْبُوطَةٌ"],
+                        answer: 0,
+                        fullSentence: "وَانْطَلَقَ ➔ هَمْزَةُ وَصْلٍ (لَا تُنْطَقُ عِنْدَ الْوَصْلِ)",
+                        explanation: "عند نطقها بعد الواو تختفي الهمزة: (وانْطَلَقَ)، لذا هي همزة وصل ص ٥٠."
+                    },
+                    {
+                        prompt: "نَوْعُ الْهَمْزَةِ فِي كَلِمَةِ (أَحْسَنْتَ) عِنْدَ وَصْلِهَا بِالْوَاوِ (وَأَحْسَنْتَ):",
+                        options: ["هَمْزَةُ وَصْلٍ (ا)", "هَمْزَةُ قَطْعٍ (أ)", "أَلِفٌ مَحْذُوفَةٌ", "هَاءٌ"],
+                        answer: 1,
+                        fullSentence: "وَأَحْسَنْتَ ➔ هَمْزَةُ قَطْعٍ (تُنْطَقُ فِي أَوَّلِ الْكَلَامِ وَوَسَطِهِ)",
+                        explanation: "تظهر الهمزة واضحة في النطق مع الواو (وَأَحْسَنْتَ)، لذا هي همزة قطع ص ٥١."
+                    },
+                    {
+                        prompt: "اخْتَرِ الرَّسْمَ الصَّحِيحَ لِلْكَلِمَةِ الْمَنطُوقَةِ: «مَا ....... مَنْظَرَ هَذِهِ الْحُقُولِ!»",
+                        options: ["أَجْمَلَ", "اجْمَلَ", "إِجْمَلَ", "اُجْمَلَ"],
+                        answer: 0,
+                        fullSentence: "مَا أَجْمَلَ مَنْظَرَ هَذِهِ الْحُقُولِ!",
+                        explanation: "همزة (أَجْمَلَ) مفتوحة وتُنطق في وسط الكلام فهي همزة قطع (أَ) ص ٥٢."
+                    },
+                    {
+                        prompt: "أَيُّ الْكَلِمَاتِ الْآتِيَةِ تَبْدَأُ بِـ (هَمْزَةِ وَصْلٍ)؟",
+                        options: ["أَسْرَعَ", "أَقْبَلَ", "اسْتِغْفَارٌ", "إِيمَانٌ"],
+                        answer: 2,
+                        fullSentence: "وَاسْتِغْفَارٌ ➔ هَمْزَةُ وَصْلٍ",
+                        explanation: "كلمة (اسْتِغْفَارٌ) مصدر سداسي يبدأ بهمزة وصل (ا) ص ٥٤."
+                    },
+                    {
+                        prompt: "كَيْفَ تُرْسَمُ هَمْزَةُ الْقَطْعِ إِذَا كَانَتْ مَكْسُورَةً مِثْلَ كَلِمَةِ (إِنْسَانٌ)؟",
+                        options: ["أَلِفًا فَوْقَهَا هَمْزَةٌ (أَ)", "أَلِفًا تَحْتَهَا هَمْزَةٌ (إِ)", "أَلِفًا بِلَا هَمْزَةٍ (ا)", "عَلَى السَّطْرِ (ء)"],
+                        answer: 1,
+                        fullSentence: "تُكْتَبُ (إِ) إِنْ كَانَتْ مَكْسُورَةً مِثْلُ: إِنْسَانٌ، إِلَى، إِيمَانٌ.",
+                        explanation: "الهمزة المكسورة تُرسم تحت الألف (إِ) ص ٥٢."
+                    }
+                ]
+            },
+            {
+                id: "g4-hamza-mutatarrifa",
+                badge: "الدرس الثاني • ص ٥٤ - ٥٧",
+                title: "الْهَمْزَةُ الْمُتَطَرِّفَةُ",
+                icon: "🎯",
+                color: "from-sky-500 to-cyan-600",
+                lightBg: "bg-sky-50 border-sky-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "تُكتب الهمزة المتطرفة (في آخر الكلمة) حسب حركة الحرف الذي قبلها:\n• على الألف (أ) إذا كان قبلها مفتوحاً: (مَبْدَأَ، سَبَأَ).\n• على الواو (ؤ) إذا كان قبلها مضموماً: (يَجْرُؤُ، لُؤْلُؤٌ).\n• على الياء (ئ) إذا كان قبلها مكسوراً: (شَاطِئٌ، يُخْطِئُ).\n• على السطر (ء) إذا كان قبلها ساكناً أو حرف مد: (سَمَاءٌ، هُدُوءٌ، مَجِيءٌ، دِفْءٌ).",
+                questions: [
+                    {
+                        prompt: "اخْتَرِ الْكِتَابَةَ الصَّحِيحَةَ لِلْكَلِمَةِ: لَا ....... الْمُسْلِمُ عَلَى مُخَالَفَةِ دِينِهِ.",
+                        options: ["يَجْرُؤُ", "يَجْرُءُ", "يَجْرُأُ", "يَجْرُئُ"],
+                        answer: 0,
+                        fullSentence: "لَا يَجْرُؤُ الْمُسْلِمُ عَلَى مُخَالَفَةِ دِينِهِ.",
+                        explanation: "الراء مضمومة (رُ)، لذا تُكتب الهمزة المتطرفة على الواو (يَجْرُؤُ) ص ٥٤."
+                    },
+                    {
+                        prompt: "لِمَاذَا كُتِبَتِ الْهَمْزَةُ عَلَى السَّطْرِ فِي كَلِمَةِ (أَجْوَاءٌ / سَمَاءٌ / هُدُوءٌ)؟",
+                        options: ["لِأَنَّ مَا قَبْلَهَا مَفْتُوحٌ", "لِأَنَّ مَا قَبْلَهَا سَاكِنٌ (حَرْفُ مَدٍّ)", "لِأَنَّ مَا قَبْلَهَا مَضْمُومٌ", "لِأَنَّ مَا قَبْلَهَا مَكْسُورٌ"],
+                        answer: 1,
+                        fullSentence: "حُرُوفُ الْمَدِّ (ا، و، ي) سَوَاكِنُ، فَتُكْتَبُ الْهَمْزَةُ بَعْدَهَا عَلَى السَّطْرِ.",
+                        explanation: "تُكتب الهمزة المتطرفة على السطر إذا كان ما قبلها ساكناً أو حرف مد ص ٥٦."
+                    },
+                    {
+                        prompt: "أَيُّ الْكَلِمَتَيْنِ كُتِبَتْ هَمْزَتُهَا الْمُتَطَرِّفَةُ بِشَكْلٍ صَحِيحٍ؟",
+                        options: ["يُخْطِيءُ", "يُخْطِئُ", "يُخْطِأُ", "يُخْطِؤُ"],
+                        answer: 1,
+                        fullSentence: "الصَّحِيحُ: (يُخْطِئُ) — عَلَى الْيَاءِ لِأَنَّ الطَّاءَ مَكْسُورَةٌ.",
+                        explanation: "تنبيه مهم في ص ٥٦: الطاء مكسورة (طِ) فتُكتب الهمزة على الياء (يُخْطِئُ) وليس على السطر!"
+                    },
+                    {
+                        prompt: "هَاتِ ضِدَّ كَلِمَةِ (الضَّوْضَاءُ) بِكَلِمَةٍ تَحْوِي هَمْزَةً مُتَطَرِّفَةً:",
+                        options: ["الْهُدُوءُ", "الصَّوْتُ", "السُّرْعَةُ", "السَّعَادَةُ"],
+                        answer: 0,
+                        fullSentence: "عَمَّتِ الضَّوْضَاءُ ✗ عَمَّ الْهُدُوءُ.",
+                        explanation: "ضد (الضَّوْضَاءُ) هو (الْهُدُوءُ) وتُكتب همزته على السطر لأن قبلها مد بالواو ص ٥٧."
+                    },
+                    {
+                        prompt: "صَنِّفْ كَلِمَةَ (مَبْدَأَ) حَسَبَ حَرَكَةِ الْحَرْفِ قَبْلَ الْهَمْزَةِ:",
+                        options: ["مَفْتُوحٌ (تُكْتَبُ عَلَى الْأَلِفِ)", "مَضْمُومٌ (تُكْتَبُ عَلَى الْوَاوِ)", "مَكْسُورٌ (تُكْتَبُ عَلَى الْيَاءِ)", "سَاكِنٌ (تُكْتَبُ عَلَى السَّطْرِ)"],
+                        answer: 0,
+                        fullSentence: "مَبْدَأَ ➔ الدَّالُ مَفْتُوحَةٌ فَتُكْتَبُ الْهَمْزَةُ عَلَى الْأَلِفِ.",
+                        explanation: "كما ورد في ص ٥٥: كُتبت الهمزة على الألف في (الْمَبْدَأَ) لأن ما قبلها مفتوح."
+                    }
+                ]
+            },
+            {
+                id: "g4-taa-marbuta-maftuha",
+                badge: "الدرس الثالث • ص ٥٨ - ٦١",
+                title: "التَّاءُ الْمَرْبُوطَةُ وَالتَّاءُ الْمَفْتُوحَةُ",
+                icon: "✨",
+                color: "from-purple-500 to-pink-600",
+                lightBg: "bg-purple-50 border-purple-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• التاء المربوطة (ـة / ة): تُنطق (تاءً) عند الوصل، و(هاءً) عند الوقف عليها بالسكون، وتُوضع عليها نقطتان دائماً (مثال: الْمِنْطَقَةُ، قَرْيَةٌ).\n• التاء المفتوحة (ت): تُنطق (تاءً) عند الوصل وعند الوقف بالسكون معاً (مثال: سُرِرْتُ، الْبَيْتُ، السَّبْتُ).\n• الهاء (ـه / ه): تُنطق (هاءً) في الوصل والوقف ولا يُوضع عليها نقطتان (مثال: مَعَهُ، كِتَابُهُ).",
+                questions: [
+                    {
+                        prompt: "كَيْفَ تُنْطَقُ التَّاءُ الْمَرْبُوطَةُ عِنْدَ الْوَقْفِ عَلَيْهَا بِالسُّكُونِ مِثْلَ (مَزْرَعَةٌ)؟",
+                        options: ["تُنْطَقُ هَاءً", "تُنْطَقُ تَاءً", "لَا تُنْطَقُ أَبَدًا", "تُنْطَقُ أَلِفًا"],
+                        answer: 0,
+                        fullSentence: "التَّاءُ الْمَرْبُوطَةُ تُنْطَقُ (تَاءً) عِنْدَ الْوَصْلِ وَ(هَاءً) عِنْدَ الْوَقْفِ.",
+                        explanation: "عند الوقف على (مَزْرَعَة) ننطقها هاءً، فهي تاء مربوطة بنقطتين ص ٥٩."
+                    },
+                    {
+                        prompt: "أَكْمِلْ بِاسْمٍ يَنْتَهِي بِتَاءٍ مَفْتُوحَةٍ: «الْيَوْمُ الَّذِي يَلِي الْجُمُعَةَ هُوَ .......».",
+                        options: ["السَّبْتُ", "السَّبْةُ", "الْخَمِيسُ", "الْأَحَدُ"],
+                        answer: 0,
+                        fullSentence: "الْيَوْمُ الَّذِي يَلِي الْجُمُعَةَ هُوَ السَّبْتُ.",
+                        explanation: "كلمة (السَّبْتُ) تُنطق تاءً في الوصل والوقف فهي تاء مفتوحة ص ٦١."
+                    },
+                    {
+                        prompt: "أَكْمِلْ: «....... الزَّيْتُونِ مِنْ أَفْضَلِ الزُّيُوتِ لِلصِّحَّةِ».",
+                        options: ["زَيْتُ", "زَيْةُ", "صَوْتُ", "بَيْتُ"],
+                        answer: 0,
+                        fullSentence: "زَيْتُ الزَّيْتُونِ مِنْ أَفْضَلِ الزُّيُوتِ لِلصِّحَّةِ.",
+                        explanation: "كلمة (زَيْتُ) تنتهي بتاء مفتوحة ص ٦١."
+                    },
+                    {
+                        prompt: "صَنِّفِ الْكَلِمَاتِ: (قَرْيَةٍ، حَيَاةً، كَثِيرَةٌ) تُخْتَمُ جَمِيعُهَا بـ:",
+                        options: ["تَاءٍ مَفْتُوحَةٍ (ت)", "تَاءٍ مَرْبُوطَةٍ (ـة / ة)", "هَاءٍ بِلَا نُقْطَتَيْنِ (ـه / ه)", "أَلِفٍ مَقْصُورَةٍ"],
+                        answer: 1,
+                        fullSentence: "قَرْيَةٍ (ـة) • حَيَاةً (ة) • كَثِيرَةٌ (ة)",
+                        explanation: "جميعها تُنطق هاءً عند الوقف وتاءً عند الوصل، لذا هي تاء مربوطة ص ٦١."
+                    },
+                    {
+                        prompt: "أَيُّ الْكَلِمَاتِ الْآتِيَةِ تُخْتَمُ بـ (هَاءٍ بِلَا نُقْطَتَيْنِ) وَلَيْسَتْ تَاءً مَرْبُوطَةً؟",
+                        options: ["سَيَّارَتُهُ", "مَزْرَعَةٌ", "هَادِئَةٌ", "الْوَاسِعَةُ"],
+                        answer: 0,
+                        fullSentence: "سَيَّارَتُهُ ➔ تُنْطَقُ هَاءً فِي الْوَصْلِ وَالْوَقْفِ بِلَا نُقْطَتَيْنِ.",
+                        explanation: "الهاء في آخر (سَيَّارَتُهُ) تُنطق هاءً في الوصل والوقف فلا نضع عليها نقطتين ص ٥٩."
+                    }
+                ]
+            },
+            {
+                id: "g4-alif-deleted",
+                badge: "الدرس الرابع • ص ٦٤ - ٦٦",
+                title: "كَلِمَاتٌ حُذِفَتِ الْأَلِفُ مِنْ وَسَطِهَا",
+                icon: "🔍",
+                color: "from-emerald-500 to-teal-600",
+                lightBg: "bg-emerald-50 border-emerald-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "في بعض الكلمات ننطق ألفاً مديّة في وسطها ولكننا نحذفها عند الكتابة ولا نكتبها!\nأشهر هذه الكلمات: (اللَّهُ، الْإِلَهُ، الرَّحْمَنُ، لَكِنَّ، لَكِنْ، هَذَا، هَذِهِ، هَذَانِ، هَؤُلَاءِ، ذَلِكَ، أُولَئِكَ).",
+                questions: [
+                    {
+                        prompt: "أَيُّ الْكَلِمَاتِ الْآتِيَةِ فِيهَا أَلِفٌ تُنْطَقُ وَلَا تُكْتَبُ؟",
+                        options: ["ذَهَبَ", "ذَلِكَ", "لَكُمْ", "هَتَفَ"],
+                        answer: 1,
+                        fullSentence: "ذَلِكَ ➔ نَنْطِقُ أَلِفًا بَعْدَ الذَّالِ وَلَكِنَّنَا لَا نَكْتُبُهَا.",
+                        explanation: "من تدريب أوراق الشجر ص ٦٥: (ذَلِكَ) بها ألف محذوفة بعد الذال."
+                    },
+                    {
+                        prompt: "أَيْنَ مَوْضِعُ الْأَلِفِ الَّتِي تُنْطَقُ وَلَا تُكْتَبُ فِي كَلِمَةِ (أُولَئِكَ)؟",
+                        options: ["بَعْدَ الْوَاوِ", "بَعْدَ اللَّامِ", "بَعْدَ الْهَمْزَةِ", "فِي آخِرِ الْكَلِمَةِ"],
+                        answer: 1,
+                        fullSentence: "أُولَئِكَ ➔ نَنْطِقُ أَلِفًا بَعْدَ اللَّامِ وَلَكِنَّنَا لَا نَكْتُبُهَا.",
+                        explanation: "في (أُولَئِكَ) نُطقت الألف بعد اللام وحُذفت كتابةً ص ٦٦."
+                    },
+                    {
+                        prompt: "اخْتَرِ الْكِتَابَةَ الْإِمْلَائِيَّةَ الصَّحِيحَةَ لِهَذِهِ الْكَلِمَةِ:",
+                        options: ["هَاذِهِ", "هَذِهِ", "هَـٰذِهِا", "هَذَهِي"],
+                        answer: 1,
+                        fullSentence: "الْكِتَابَةُ الصَّحِيحَةُ هِيَ: (هَذِهِ) بِلَا أَلِفٍ بَعْدَ الْهَاءِ.",
+                        explanation: "تُحذف الألف كتابةً بعد الهاء في اسم الإشارة (هَذِهِ) ص ٦٥."
+                    },
+                    {
+                        prompt: "أَكْمِلِ الْجُمْلَةَ بِالْكَلِمَةِ الصَّحِيحَةِ إِمْلَائِيًّا: «....... رَبُّ كُلِّ شَيْءٍ، هُوَ الرَّحْمَنُ الرَّحِيمُ».",
+                        options: ["اللَّهُ", "اللاهُ", "إِلاهُ", "الْرَّاحْمَنُ"],
+                        answer: 0,
+                        fullSentence: "اللَّهُ رَبُّ كُلِّ شَيْءٍ، هُوَ الرَّحْمَنُ الرَّحِيمُ.",
+                        explanation: "اسم الجلالة (اللَّهُ) تُنطق فيه الألف بعد اللام الثانية وتُحذف كتابةً ص ٦٥ وص ٦٦."
+                    },
+                    {
+                        prompt: "أَيُّ الْكَلِمَاتِ الْآتِيَةِ تُكْتَبُ فِيهَا الْأَلِفُ مَنْطُوقَةً وَمَكْتُوبَةً مَعًا (لَيْسَتْ مَحْذُوفَةً)؟",
+                        options: ["لَكِنَّ", "هَؤُلَاءِ", "هَاتِفٌ", "إِلَهٌ"],
+                        answer: 2,
+                        fullSentence: "كَلِمَةُ (هَاتِفٌ) أَلِفُهَا مَكْتُوبَةٌ وَمَنْطُوقَةٌ، وَلَيْسَتْ مَحْذُوفَةً!",
+                        explanation: "في ورقة الشجر ص ٦٥: (هَاتِفٌ) ألفها ظاهرة ومكتوبة، عكس (لَكِنَّ، هَؤُلَاءِ، إِلَهٌ)."
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // إدارة حالة التطبيق والنقاط
+        // ==========================================
+        const STORAGE_KEY = "grade4_spelling_v1";
+        let state = {
+            points: 0,
+            completedLessons: [],
+            activeLessonId: null,
+            qIndex: 0,
+            answered: false,
+            selectedIdx: null
+        };
+
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+                state.points = Number(saved.points) || 0;
+                state.completedLessons = Array.isArray(saved.completedLessons) ? saved.completedLessons : [];
+            } catch (e) {}
+            updateHeaderPoints();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    points: state.points,
+                    completedLessons: state.completedLessons
+                }));
+            } catch (e) {}
+            updateHeaderPoints();
+        }
+
+        function updateHeaderPoints() {
+            const el = document.getElementById("points-badge");
+            if (el) el.textContent = `${state.points} نقطة`;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            box.textContent = msg;
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.add("hidden"), 2800);
+        }
+
+        function speakArabic(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ar-SA';
+                u.rate = 0.9;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // ==========================================
+        // عرض الشاشة الرئيسية
+        // ==========================================
+        function goHome() {
+            state.activeLessonId = null;
+            renderHome();
+        }
+
+        function renderHome() {
+            const main = document.getElementById("app-main");
+            const totalDone = state.completedLessons.length;
+
+            main.innerHTML = `
+                <div class="space-y-7 pop-in">
+                    <!-- بطاقة الترحيب -->
+                    <div class="rounded-3xl bg-gradient-to-l from-purple-700 via-indigo-700 to-sky-700 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2.5 text-center sm:text-right max-w-xl">
+                            <span class="inline-block bg-white/20 px-3.5 py-1 rounded-full text-xs font-extrabold">🏫 الصف الرابع الابتدائي • الابتدائية الثامنة عشرة</span>
+                            <h2 class="text-2xl sm:text-3xl font-black leading-snug">الظَّاهِرَةُ الْإِمْلَائِيَّةُ لِلصَّفِّ الرَّابِعِ الِابْتِدَائِيِّ</h2>
+                            <p class="text-purple-100 text-xs sm:text-sm leading-relaxed">
+                                اختاري الدرس الإملائي، استمعي للقاعدة الذهبية، وتحدّي نفسكِ في الأسئلة التفاعلية لإتقان الإملاء وجمع النقاط!
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 text-center shrink-0 w-full sm:w-52">
+                            <div class="text-3xl font-black text-amber-300">${totalDone} / ${LESSONS_DATA.length}</div>
+                            <div class="text-xs font-bold mt-1">دروس مُتقنة</div>
+                            <div class="w-full bg-white/20 h-2 rounded-full mt-2.5 overflow-hidden">
+                                <div class="bg-amber-400 h-full rounded-full transition-all" style="width: ${Math.round((totalDone / LESSONS_DATA.length) * 100)}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات الدروس الأربعة -->
+                    <section class="space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-black flex items-center justify-center shadow">٤</span>
+                            <div>
+                                <h3 class="text-xl font-black text-slate-900">دُرُوسُ الظَّاهِرَةِ الْإِمْلَائِيَّةِ (الْفَصْلُ الدِّرَاسِيُّ)</h3>
+                                <p class="text-xs text-slate-500 font-bold">٤ دروس تفاعلية شاملة مع القواعد والتطبيقات والنطق الصوتي</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${LESSONS_DATA.map(s => buildLessonCard(s)).join("")}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function buildLessonCard(lesson) {
+            const isDone = state.completedLessons.includes(lesson.id);
+            return `
+                <div onclick="startLesson('${lesson.id}')" class="card-bounce cursor-pointer bg-white rounded-3xl p-5 border-2 ${isDone ? 'border-emerald-400' : 'border-slate-200/80'} shadow-sm hover:shadow-lg flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${lesson.lightBg} text-slate-700">${lesson.badge}</span>
+                            ${isDone ? '<span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ مُتقن</span>' : `<span class="text-xs font-bold text-slate-400">${lesson.questions.length} تحديات</span>`}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${lesson.color} text-white flex items-center justify-center text-2xl shadow shrink-0">
+                                ${lesson.icon}
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-slate-900 leading-snug">${lesson.title}</h4>
+                        </div>
+                    </div>
+                    <button class="w-full py-2.5 rounded-2xl bg-gradient-to-r ${lesson.color} text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+                        <span>${isDone ? 'إعادة التحدي والتدريب' : 'ابدئي الدرس والتحدي'}</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // شاشة التحدي التفاعلي لكل درس
+        // ==========================================
+        function startLesson(lessonId) {
+            state.activeLessonId = lessonId;
+            state.qIndex = 0;
+            state.answered = false;
+            state.selectedIdx = null;
+            renderLessonChallenge();
+        }
+
+        function renderLessonChallenge() {
+            const lesson = LESSONS_DATA.find(s => s.id === state.activeLessonId);
+            if (!lesson) return goHome();
+
+            const main = document.getElementById("app-main");
+            const totalQ = lesson.questions.length;
+
+            if (state.qIndex >= totalQ) {
+                const alreadyDone = state.completedLessons.includes(lesson.id);
+                if (!alreadyDone) {
+                    state.completedLessons.push(lesson.id);
+                    state.points += 15;
+                    saveState();
+                }
+                main.innerHTML = `
+                    <div class="max-w-2xl mx-auto bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center space-y-5 pop-in">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-slate-900">أحسنتِ يا بطلة! أتقنتِ الدرس بنجاح 🎉</h2>
+                        <p class="text-sm font-bold text-slate-600">${lesson.title}</p>
+                        <div class="inline-block bg-amber-50 border border-amber-200 px-5 py-2.5 rounded-2xl text-amber-800 font-black text-sm">
+                            ${alreadyDone ? 'هذا الدرس مسجل في رصيدكِ مسبقاً ✓' : 'حصلتِ على +15 نقطة تميّز ⭐'}
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-3">
+                            <button onclick="goHome()" class="px-6 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm shadow">
+                                العودة لقائمة الدروس
+                            </button>
+                            <button onclick="openShareModal()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow flex items-center gap-2">
+                                <i class="fab fa-whatsapp text-base"></i>
+                                <span>إرسال إنجازي للمعلمة</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = lesson.questions[state.qIndex];
+
+            main.innerHTML = `
+                <div class="max-w-3xl mx-auto space-y-5 pop-in">
+                    <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                        <button onclick="goHome()" class="text-xs sm:text-sm font-extrabold text-slate-600 hover:text-purple-700 flex items-center gap-1.5">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>جميع الدروس</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-purple-700">السؤال ${state.qIndex + 1} من ${totalQ}</span>
+                            <div class="w-28 sm:w-36 bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-purple-600 h-full transition-all" style="width: ${((state.qIndex + 1) / totalQ) * 100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl p-5 border-2 ${lesson.lightBg} space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-sm text-slate-900 flex items-center gap-2">
+                                <span>${lesson.icon}</span>
+                                <span>${lesson.title}</span>
+                            </span>
+                            <button data-speak="${lesson.ruleText.replace(/"/g, '&quot;')}" onclick="speakArabic(this.dataset.speak)" class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-purple-700 text-xs font-extrabold shadow-sm">
+                                <i class="fas fa-volume-up ml-1"></i> استمع للقاعدة
+                            </button>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line">${lesson.ruleText}</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-6">
+                        <div class="bg-slate-50 p-5 rounded-2xl border-r-4 border-purple-600">
+                            <p class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">${q.prompt}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${q.options.map((opt, idx) => {
+                                let style = "bg-white border-slate-200 hover:border-purple-500 hover:bg-purple-50/50 text-slate-800";
+                                if (state.answered) {
+                                    if (idx === q.answer) {
+                                        style = "bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-300";
+                                    } else if (idx === state.selectedIdx) {
+                                        style = "bg-red-100 border-red-500 text-red-900";
+                                    } else {
+                                        style = "bg-slate-50 border-slate-200 opacity-50";
+                                    }
+                                }
+                                return `
+                                    <button onclick="selectAnswer(${idx})" ${state.answered ? 'disabled' : ''} 
+                                            class="p-4 rounded-2xl border-2 text-base sm:text-lg font-black text-center transition ${style}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        ${state.answered ? `
+                            <div class="p-4 rounded-2xl ${state.selectedIdx === q.answer ? 'bg-emerald-50 border border-emerald-300 text-emerald-900' : 'bg-amber-50 border border-amber-300 text-amber-900'} space-y-2 pop-in">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-black text-sm">
+                                        ${state.selectedIdx === q.answer ? '🌟 إجابة صحيحة وممتازة! (+5 نقاط)' : '💡 تأملي الإجابة الصحيحة:'}
+                                    </span>
+                                    <button data-speak="${q.fullSentence.replace(/"/g, '&quot;')}" onclick="speakArabic(this.dataset.speak)" class="px-3 py-1 rounded-xl bg-white text-xs font-extrabold text-purple-700 shadow-sm">
+                                        <i class="fas fa-volume-up ml-1"></i> نطق الجملة
+                                    </button>
+                                </div>
+                                <p class="text-base font-black text-slate-900">${q.fullSentence}</p>
+                                <p class="text-xs font-bold">${q.explanation}</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button onclick="nextQuestion()" class="px-7 py-3 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm shadow-md">
+                                    ${state.qIndex + 1 < totalQ ? 'السؤال التالي' : 'إنهاء الدرس'} <i class="fas fa-arrow-left mr-1"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(idx) {
+            if (state.answered) return;
+            const lesson = LESSONS_DATA.find(s => s.id === state.activeLessonId);
+            const q = lesson.questions[state.qIndex];
+            state.answered = true;
+            state.selectedIdx = idx;
+
+            if (idx === q.answer) {
+                state.points += 5;
+                saveState();
+                speakArabic(q.fullSentence);
+            } else {
+                showToast("حاولي التركيز في القاعدة أعلاه 💡");
+            }
+            renderLessonChallenge();
+        }
+
+        function nextQuestion() {
+            state.qIndex++;
+            state.answered = false;
+            state.selectedIdx = null;
+            renderLessonChallenge();
+        }
+
+        // ==========================================
+        // مشاركة الإنجاز مع المعلمة عبر الواتساب
+        // ==========================================
+        function openShareModal() {
+            const nameInput = document.getElementById("student-name");
+            nameInput.value = localStorage.getItem("student_full_name") || "";
+            const box = document.getElementById("share-summary");
+            box.innerHTML = `
+                <div>🏫 المدرسة: <span class="text-purple-800 font-black">الابتدائية الثامنة عشرة (الصف الرابع الابتدائي)</span></div>
+                <div>⭐ مجموع النقاط المكتسبة: <span class="text-amber-700 font-black">${state.points} نقطة</span></div>
+                <div>✅ الدروس المُتقنة: <span class="text-emerald-700 font-black">${state.completedLessons.length} من ${LESSONS_DATA.length}</span></div>
+            `;
+            const modal = document.getElementById("share-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("share-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function sendWhatsAppReport() {
+            const name = (document.getElementById("student-name").value || "").trim() || "طالبة مجتهدة";
+            localStorage.setItem("student_full_name", name);
+            const msg = `🌟 *شهادة إنجاز — الظاهرة الإملائية للصف الرابع الابتدائي* 🌟\n🏫 *المدرسة:* الابتدائية الثامنة عشرة (الصف الرابع الابتدائي)\n👩‍🎓 *الطالبة:* ${name}\n✅ *الدروس المُتقنة:* ${state.completedLessons.length} من ${LESSONS_DATA.length}\n⭐ *مجموع النقاط:* ${state.points} نقطة`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        window.onload = function () {
+            loadState();
+            renderHome();
+        };
+    </script>
+</body>
+</html>
